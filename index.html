@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Siwani ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: black;
+    color: white;
+    font-family: 'Courier New', monospace;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    text-align: center;
+}
+
+#startScreen {
+    cursor: pointer;
+}
+
+#startScreen h1 {
+    font-size: 24px;
+    color: #ffd700;
+    animation: glow 2s infinite alternate;
+}
+
+#messageScreen {
+    display: none;
+    max-width: 600px;
+    padding: 20px;
+}
+
+.glow {
+    font-size: 40px;
+    color: #ffd700;
+    margin-top: 20px;
+    animation: glow 1.5s infinite alternate;
+}
+
+@keyframes glow {
+    from {
+        text-shadow: 0 0 10px #ffd700, 0 0 20px #ffae00;
+    }
+    to {
+        text-shadow: 0 0 20px #fff, 0 0 30px #ffd700;
+    }
+}
+
+#text {
+    white-space: pre-line;
+    font-size: 16px;
+    line-height: 1.6;
+}
+</style>
+</head>
+
+<body>
+
+<div id="startScreen" onclick="startStory()">
+    <h1>✨ A story written in the stars ✨<br><br>Click here 💫</h1>
+</div>
+
+<div id="messageScreen">
+    <div id="text"></div>
+
+    <div id="final" style="display:none;">
+        <div class="glow">✨ SIWANI ✨</div>
+        <div>@slaywithshivi 💛</div>
+    </div>
+</div>
+
+<script>
+const message = `Hey my love… 💫  
+
+I tried so many times today to send you flowers 🌹 and chocolates 🍫…  
+But honestly, not even a single good one was in stock.  
+I kept trying again and again, and it just made me feel so helpless 😔  
+
+I’m really sorry, babe…  
+
+But you know what?  
+No gift, no flowers, no chocolates can ever match what you mean to me.  
+
+You’re not just someone special…  
+You’re my peace, my happiness, my favorite person in every moment 💛  
+
+I wish I could’ve made your day more special the way you truly deserve…  
+But I promise, I’ll make it up to you — not just with gifts,  
+but with love, effort, and moments you’ll never forget ❤️  
+
+Happy Birthday, my beautiful girl 🎂✨`;
+
+let i = 0;
+
+function typeWriter() {
+    if (i < message.length) {
+        document.getElementById("text").innerHTML += message.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40); // speed (lower = slower)
+    } else {
+        document.getElementById("final").style.display = "block";
+    }
+}
+
+function startStory() {
+    document.getElementById("startScreen").style.display = "none";
+    document.getElementById("messageScreen").style.display = "block";
+    typeWriter();
+}
+</script>
+
+</body>
+</html>
